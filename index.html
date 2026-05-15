@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مناهج البحث - منصة الأسئلة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preload" href="correct.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="correct1.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="correct2.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="correct3.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong1.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong2.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong3.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong4.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong5.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong6.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong7.mp3" as="audio" type="audio/mpeg" />
+    <link rel="preload" href="wrong8.mp3" as="audio" type="audio/mpeg" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="quiz-panel" aria-label="منصة الاختبار">
+        <header class="topbar">
+          <div class="brand-block">
+            <p class="eyebrow">منصة الاختبارات</p>
+            <h1>مناهج البحث</h1>
+            <p class="subtitle">اختبر معلوماتك بأسلوب واضح ومباشر</p>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn sound-btn" id="soundToggle" type="button" aria-label="تبديل الصوت" title="تبديل الصوت">
+              <span class="sound-icon" id="soundIcon" aria-hidden="true">♪</span>
+              <span class="sound-label" id="soundLabel">الصوت يعمل</span>
+            </button>
+            <button class="refresh-btn" id="refreshQuiz" type="button">
+              <span aria-hidden="true">↻</span>
+              إعادة
+            </button>
+            <button class="question-map-btn" id="openQuestionMap" type="button">
+              <span aria-hidden="true">#</span>
+              الأسئلة
+            </button>
+          </div>
+        </header>
+
+        <section class="progress-wrap" aria-label="تقدم الاختبار">
+          <div class="progress-copy">
+            <span id="progressText">السؤال ١ من ١</span>
+            <span id="answeredText">لم تتم الإجابة بعد</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </section>
+
+        <article class="question-card" id="questionCard">
+          <div class="question-meta">
+            <span class="badge" id="questionState">اختر الإجابة الصحيحة</span>
+            <span class="question-index" id="questionIndex">٠١</span>
+          </div>
+          <h2 id="questionText">جار تحميل السؤال...</h2>
+          <div class="options-grid" id="optionsGrid"></div>
+          <div class="option-notes" id="optionNotes" hidden></div>
+        </article>
+
+        <footer class="quiz-footer">
+          <button class="nav-btn arrow-btn" id="previousQuestion" type="button" aria-label="السؤال السابق">
+            <span aria-hidden="true">→</span>
+          </button>
+          <button class="submit-btn" id="submitQuiz" type="button" disabled>إنهاء الاختبار</button>
+          <button class="nav-btn arrow-btn" id="nextQuestion" type="button" aria-label="السؤال التالي">
+            <span aria-hidden="true">←</span>
+          </button>
+        </footer>
+
+        <section class="result-panel" id="resultPanel" hidden aria-live="polite"></section>
+      </section>
+    </main>
+
+    <dialog class="question-modal" id="questionModal">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">انتقال سريع</p>
+          <h2>أرقام الأسئلة</h2>
+        </div>
+        <button class="icon-btn" id="closeQuestionMap" type="button" aria-label="إغلاق قائمة الأسئلة">×</button>
+      </div>
+      <div class="modal-grid" id="questionNumberGrid"></div>
+    </dialog>
+
+    <script src="questions-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
